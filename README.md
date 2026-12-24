@@ -1,6 +1,6 @@
 # Perple
 
-A Manifest V3 browser extension for Chrome, Edge, Brave, And Firefox. Extension that helps readers to change Coloured Themes and Add your own type of Fonts.
+A Manifest V3 browser extension for Chrome, Edge, Brave, And Firefox. Extension that helps Readers to have your own Coloured Themes and Add your own type of Fonts.
 
 ## Features
 - **Quick Hex Selector + On-Page Pixel Loupe Eyedropper**: Type or paste any `#hex` code right under the color wheel, or click the eyedropper icon to hover over any webpage (even color palette images) with an 11×11 magnified pixel loupe and grab colors instantly — works reliably on Linux/Brave with zero OS dialog popups.
