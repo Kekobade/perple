@@ -34,7 +34,7 @@ A Manifest V3 browser extension for Chrome, Edge, Brave, And Firefox.
 ### Mozilla Firefox
 
 1. For Firefox, copy your extension folder locally, delete that copy's Chrome - manifest.json, and rename manifest.firefox.json to manifest.json.
-2. Open about:debugging#/runtime/this-firefox, click Load Temporary Add-on…, and pick the renamed manifest.json.
+2. Open `about:debugging#/runtime/this-firefox`, click Load Temporary Add-on…, and pick the renamed manifest.json.
 3. Open Firefox's Extensions menu (puzzle icon) to allow site access, then refresh open tabs once.
 
 
