@@ -2,6 +2,9 @@
 
 A Manifest V3 browser extension for Chrome, Edge, Brave, And Firefox. Extension that helps Readers to have your own Coloured Themes and Add your own type of Fonts.
 
+[![perple screenshot](https://raw.githubusercontent.com/Kekobade/perple/refs/heads/main/assets/Screenshot_20261225_131826.png)](https://github.com)
+
+
 ## Features
 - **Quick Hex Selector + On-Page Pixel Loupe Eyedropper**: Type or paste any `#hex` code right under the color wheel, or click the eyedropper icon to hover over any webpage (even color palette images) with an 11×11 magnified pixel loupe and grab colors instantly — works reliably on Linux/Brave with zero OS dialog popups.
 - **100% In-Popup Custom 4-Color Studio**: Click the `+` orb to customize **Base**, **Surface**, **Text**, and **Accent** live using the built-in 2D Saturation/Brightness picker, Hue slider, Hex code box, slot-targeted Eyedropper, Shuffle, and Save Orb.
