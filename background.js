@@ -1,8 +1,3 @@
-// Perple — Background Service Worker
-// 1. Updates toolbar icon badge color to match active site theme/preset/custom palette.
-// 2. Fetches Google Font .woff2 binaries for CSP-proof loading on strict sites.
-// 3. Captures visible tab screenshot for the OS-independent On-Page Eyedropper Loupe.
-
 const PRESET_BADGE_COLORS = {
   royalPurple: '#8b5cf6',
   monochrome: '#6b7280',
@@ -77,7 +72,6 @@ async function fetchGoogleCssWithFallback(family, googleQuery) {
         }
       }
     } catch {
-      // Try next fallback URL
     }
   }
   return null;
@@ -165,7 +159,6 @@ async function startEyedropperOnTab(msg) {
   const { tabId, windowId, scope, targetSlot, baseFour, currentTheme } = msg;
   if (!tabId) throw new Error('Missing tabId');
 
-  // Small pause so the popup finishes closing before we snapshot the page
   await new Promise((resolve) => setTimeout(resolve, 90));
 
   const dataUrl = await chrome.tabs.captureVisibleTab(windowId, { format: 'png' });
@@ -228,7 +221,6 @@ async function updateBadgeForTab(tabId, url) {
       await chrome.action.setBadgeText({ tabId, text: '' });
     }
   } catch {
-    // Tab closed
   }
 }
 
@@ -276,6 +268,5 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
       }
     }
   } catch {
-    // Ignore
   }
 });

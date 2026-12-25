@@ -1,8 +1,3 @@
-// Perple — Popup Controller
-// - Quick Main-Panel Hex Color Selector + On-Page Pixel Loupe Eyedropper
-// - 100% In-Popup Custom 4-Color Studio (Base, Surface, Text, Accent) with Slot Eyedropper
-// - Royal Purple #1, Monochrome #2, JetBrains Mono default + "+" Add Your Own Font
-
 const BUILTIN_FONTS = [
   { key: 'jetbrains',    label: 'JetBrains Mono',   previewStyle: "font-family: 'JetBrains Mono', monospace; font-size: 12.5px;" },
   { key: 'default',      label: 'Site Default',     previewStyle: "font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500;" },
@@ -112,7 +107,7 @@ let customPalettes = [];
 let isDraggingWheel = false;
 let isDraggingSV = false;
 let isDraggingHue = false;
-let openDrawer = null; // null | 'font' | 'color'
+let openDrawer = null;
 let shuffleIndex = 0;
 let renderedOrbSignature = '';
 const popupLoadedFonts = new Set();
@@ -122,7 +117,6 @@ let activeSlot = 'bg';
 let studioColors = { bg: '#120f1e', surface: '#1c182e', text: '#f4f2ff', accent: '#a78bfa' };
 let pickerHsv = { h: 258, s: 0.5, v: 0.12 };
 
-// DOM Refs
 const appPanel = document.getElementById('appPanel');
 const enableToggle = document.getElementById('enableToggle');
 const activeDot = document.getElementById('activeDot');
@@ -154,7 +148,6 @@ const fontGrid = document.getElementById('fontGrid');
 const orbsRow = document.getElementById('orbsRow');
 const fontTooltip = document.getElementById('fontTooltip');
 
-// Add Font Drawer Refs
 const addFontDrawer = document.getElementById('addFontDrawer');
 const closeFontDrawerBtn = document.getElementById('closeFontDrawerBtn');
 const addFontForm = document.getElementById('addFontForm');
@@ -163,7 +156,6 @@ const addFontSubmitBtn = document.getElementById('addFontSubmitBtn');
 const openFontImporterBtn = document.getElementById('openFontImporterBtn');
 const addFontStatus = document.getElementById('addFontStatus');
 
-// In-Popup Custom Color Studio Refs
 const colorStudioDrawer = document.getElementById('colorStudioDrawer');
 const closeColorDrawerBtn = document.getElementById('closeColorDrawerBtn');
 const shuffleColorsBtn = document.getElementById('shuffleColorsBtn');
@@ -189,9 +181,6 @@ const scopeSiteBtn = document.getElementById('scopeSiteBtn');
 const scopeAllBtn = document.getElementById('scopeAllBtn');
 const resetBtn = document.getElementById('resetBtn');
 
-// -------------------------------------------------------
-// Color Math Utilities
-// -------------------------------------------------------
 function clamp(v, min, max) {
   return Math.min(max, Math.max(min, v));
 }
@@ -358,13 +347,8 @@ async function loadCustomFontInPopup(fontObj) {
       }
     }
   } catch {
-    // Ignore preview error
   }
 }
-
-// -------------------------------------------------------
-// Main Color Wheel Rendering
-// -------------------------------------------------------
 const WHEEL_SIZE = 166;
 const CENTER = WHEEL_SIZE / 2;
 const OUTER_RADIUS = 79;
@@ -454,9 +438,6 @@ function handlePointerOnWheel(clientX, clientY) {
   pushThemeToPage();
 }
 
-// -------------------------------------------------------
-// On-Page Eyedropper Launcher
-// -------------------------------------------------------
 function launchOnPageEyedropper(targetSlot) {
   if (!activeTabId) return;
   const baseFour = openDrawer === 'color' ? { ...studioColors } : getCurrentFourHex();
@@ -471,10 +452,6 @@ function launchOnPageEyedropper(targetSlot) {
   });
   window.close();
 }
-
-// -------------------------------------------------------
-// 100% In-Popup Custom HSV Color Studio
-// -------------------------------------------------------
 function drawSVCanvas() {
   const w = svCanvas.width;
   const h = svCanvas.height;
@@ -578,9 +555,6 @@ function buildQuickSwatches() {
   }
 }
 
-// -------------------------------------------------------
-// UI Drawers & Tooltips
-// -------------------------------------------------------
 function showTooltipFor(el, text) {
   const rect = el.getBoundingClientRect();
   fontTooltip.textContent = text;
@@ -613,9 +587,6 @@ function setOpenDrawer(drawerName) {
   }
 }
 
-// -------------------------------------------------------
-// Font Grid & Circular Theme Orbs Builders
-// -------------------------------------------------------
 async function removeCustomFont(fontId) {
   customFonts = customFonts.filter((f) => f.id !== fontId);
   if (theme.font === fontId) theme.font = 'jetbrains';
@@ -845,9 +816,6 @@ function renderUI() {
   updateKnobAndAccent();
 }
 
-// -------------------------------------------------------
-// Main-Panel Quick Hex & Eyedropper Event Handlers
-// -------------------------------------------------------
 mainSwatchBtn.addEventListener('click', () => setOpenDrawer('color'));
 
 mainHexInput.addEventListener('input', () => {
@@ -882,9 +850,6 @@ studioEyedropperBtn.addEventListener('click', () => {
   launchOnPageEyedropper(activeSlot);
 });
 
-// -------------------------------------------------------
-// Custom Font & In-Popup Color Studio Event Handlers
-// -------------------------------------------------------
 addFontForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const rawName = sanitizeFontName(fontNameInput.value);
@@ -926,7 +891,6 @@ addFontForm.addEventListener('submit', async (e) => {
           await ff.load();
           document.fonts.add(ff);
         } catch {
-          // Ignore single face load issue
         }
       }
     }
@@ -1071,9 +1035,6 @@ savePaletteForm.addEventListener('submit', async (e) => {
 closeFontDrawerBtn.addEventListener('click', () => setOpenDrawer(null));
 closeColorDrawerBtn.addEventListener('click', () => setOpenDrawer(null));
 
-// -------------------------------------------------------
-// Messaging & Storage Sync
-// -------------------------------------------------------
 async function ensureContentScriptAndSend(tabId, payload) {
   try {
     await chrome.tabs.sendMessage(tabId, payload);
@@ -1085,7 +1046,6 @@ async function ensureContentScriptAndSend(tabId, payload) {
       });
       await chrome.tabs.sendMessage(tabId, payload);
     } catch {
-      // Restricted page
     }
   }
 }
@@ -1122,10 +1082,6 @@ async function saveAndPushTheme() {
   pushThemeToPage();
   await saveThemeToStorage();
 }
-
-// -------------------------------------------------------
-// Main Controls Event Listeners
-// -------------------------------------------------------
 wheelWrapper.addEventListener('pointerdown', (e) => {
   isDraggingWheel = true;
   wheelWrapper.classList.add('dragging');
@@ -1263,9 +1219,6 @@ closeBtn.addEventListener('click', () => {
   window.close();
 });
 
-// -------------------------------------------------------
-// Bootstrap
-// -------------------------------------------------------
 async function init() {
   setupCanvasHiDPI();
   buildQuickSwatches();

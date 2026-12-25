@@ -1,9 +1,3 @@
-// Perple — Seamless Theme, Font & On-Page Eyedropper Engine
-// - Zero video glitches on YouTube, X.com & every site
-// - Seamless X.com / Twitter coverage + sharp notification/DM badges
-// - Native YouTube Dark & Light mode variable support
-// - Built-in OS-independent On-Page Eyedropper with 11x11 magnified pixel loupe
-
 (() => {
   if (window.__PERPLE_ACTIVE__) return;
   window.__PERPLE_ACTIVE__ = true;
@@ -468,7 +462,6 @@
         document.fonts.add(ff);
         loadedFonts.add(fontKey);
       } catch {
-        // Ignore invalid upload
       }
       return;
     }
@@ -505,7 +498,6 @@
         }
       }
     } catch {
-      // Fallback below
     }
 
     if (fontDef.google) {
@@ -522,10 +514,7 @@
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Built-In On-Page Eyedropper with 11x11 Magnified Pixel Loupe
-  // (Works on Linux/Wayland/X11/Brave/Chrome/Edge with 0 OS dialog issues!)
-  // ---------------------------------------------------------------------------
+
   function showToast(hex, labelText) {
     const old = document.getElementById(TOAST_ID);
     if (old) old.remove();
@@ -725,7 +714,6 @@
         const pixel = offCtx.getImageData(px, py, 1, 1).data;
         lastHex = rgbToHex(pixel[0], pixel[1], pixel[2]);
 
-        // Draw 11x11 pixel grid zoomed smoothly into 116x116 loupe
         const half = 5;
         const gridSize = half * 2 + 1;
         loupeCtx.imageSmoothingEnabled = false;
@@ -737,7 +725,6 @@
           0, 0, 116, 116
         );
 
-        // Draw crisp center pixel crosshair box
         const cell = 116 / gridSize;
         const cx = half * cell;
         const cy = half * cell;
@@ -751,7 +738,6 @@
         swatch.style.backgroundColor = lastHex;
         hexText.textContent = lastHex;
 
-        // Position loupe cleanly without clipping off screen edges
         const offsetX = clientX + 150 > window.innerWidth ? -144 : 18;
         const offsetY = clientY + 165 > window.innerHeight ? -156 : 18;
         loupe.style.left = `${clientX + offsetX}px`;
