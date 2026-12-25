@@ -4,6 +4,8 @@ A Manifest V3 browser extension for Chrome, Edge, Brave, And Firefox. Extension 
 
 [![perple screenshot](https://raw.githubusercontent.com/Kekobade/perple/refs/heads/main/assets/Screenshot_20261225_131826.png)](https://github.com)
 
+[![Perple Extension Demo](https://raw.githubusercontent.com/Kekobade/perple/refs/heads/main/assets/Screenshot_20261225_131620.png)](https://github.com)
+
 
 ## Features
 - **Quick Hex Selector + On-Page Pixel Loupe Eyedropper**: Type or paste any `#hex` code right under the color wheel, or click the eyedropper icon to hover over any webpage (even color palette images) with an 11×11 magnified pixel loupe and grab colors instantly — works reliably on Linux/Brave with zero OS dialog popups.
