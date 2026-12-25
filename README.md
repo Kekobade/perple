@@ -1,6 +1,6 @@
 # Perple
 
-A Manifest V3 browser extension for Chrome, Edge, Brave, And Firefox. Extension that helps Readers to have your own Coloured Themes and Add your own type of Fonts.
+A Manifest V3 browser extension for Chrome, Edge, Brave, And Firefox. Extension that helps Readers Like you to have your own Coloured Themes and Add your own type of Fonts :3
 
 [![perple screenshot](https://raw.githubusercontent.com/Kekobade/perple/refs/heads/main/assets/Screenshot_20261225_131826.png)](https://github.com)
 
