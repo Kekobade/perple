@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Perple \u2014 Website Theme & Font Styler",
-  "version": "1.0.0",
+  "name": "Perple",
+  "version": "1.0.1",
   "description": "Transform any website's theme with a color wheel, on-page eyedropper, hex selector, circular minimal palettes, and custom fonts.",
   "permissions": [
     "storage",
@@ -28,13 +28,23 @@
     "128": "icons/icon128.png"
   },
   "background": {
+    "service_worker": "background.js",
     "scripts": [
       "background.js"
     ]
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "{3dc2839f-d735-47bb-8bc0-b1485747807c}"
+      "id": "{9e2a4b6c-1d8f-43a5-9c7e-2b4d6f8a0c1e}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
     }
   },
   "content_scripts": [
